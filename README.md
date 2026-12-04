@@ -22,6 +22,8 @@ Do this in the few days before the bootcamp, so the scratch orgs are fresh.
 
 Each org has BrightRoof's existing configuration and 12 accounts, 12 contacts, 24 existing cases and 7 product packages. A check report shows what's on and what isn't.
 
+You also get a Google Drive folder named after your bootcamp Slack channel (for example `ada-01-bootcamp`), with your own copy of the project documents: the SOW, the change order and the client call notes.
+
 ## Repo contents
 
 See the table in [`CLAUDE.md`](CLAUDE.md#whats-in-this-repo).

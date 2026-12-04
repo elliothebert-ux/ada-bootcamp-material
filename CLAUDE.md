@@ -10,6 +10,7 @@ You're helping an ADA (Agentic Delivery Architect) set up their Salesforce orgs 
 - Never run the seed script, or any data change, against an org other than these three.
 - Change nothing in `baseline/` during setup. It's the client's existing configuration, deliberately as the client left it. Whether it needs to change is part of the project, decided later through ADF intents. If a baseline deploy fails, report the error. Don't edit the metadata to get it through.
 - The checks are read-only: `scripts/check-ai.sh` and `scripts/check-org.apex`. Run them as often as needed.
+- In step 8, only copy files from the Capstone Material folder into the person's own project folder. Never edit, move or delete anything in the source folder, and never share the project folder with anyone unless the person asks.
 - Report results in plain words, with one table per org at the end of step 7. Don't say a step worked unless its check passed.
 
 ## What's in this repo
@@ -29,5 +30,6 @@ You're helping an ADA (Agentic Delivery Architect) set up their Salesforce orgs 
 
 - A Developer Edition Dev Hub allows 3 active scratch orgs and 6 new ones in 24 hours. Don't create scratch orgs that `SETUP.md` doesn't ask for.
 - Scratch orgs last at most 30 days. Create them with `--duration-days 30`.
-- br-prod has few user licenses (a Developer Edition has 4 Salesforce licenses, 2 already used). Create test users for personas in the scratch orgs, not in br-prod.
+- User licenses are scarce. A Developer Edition and these scratch orgs have only a handful of Salesforce licenses; `check-org.apex` reports how many are free. Create persona test users in br-test and br-uat, not br-prod, and only as many as the tests need.
+- The project's name is the person's bootcamp Slack channel name (for example `ada-01-bootcamp`). Use it for the Drive project folder and the code repo name.
 - Everything here is fictional training data. Don't add real customer data, real people's details or credentials to any org or file.

@@ -26,10 +26,11 @@ report('baseline-record-type', rt, 'Case record type Support');
 Integer psa = [SELECT COUNT() FROM PermissionSetAssignment WHERE PermissionSet.Name = 'Service_Desk_Power' AND AssigneeId = :UserInfo.getUserId()];
 report('permset-assigned', psa == 1, psa == 1 ? 'Service Desk Power assigned to you' : 'assign Service Desk Power to yourself');
 
-if (regionField) {
-    Integer acc = Database.countQuery('SELECT COUNT() FROM Account WHERE AccountNumber LIKE \'BRS-%\'');
+Set<String> seedNames = new Set<String>{'Henderson Residence','Henderson Holdings LLC','Alvarado Residence','Northgate Elementary School','Okonjo Residence','Brannigan Residence','Southfield Distribution Center','Lindgren Residence','Tavares Residence','Harbor View Storage','Coastline Marine Supply','Riverbend Residence'};
+{
+    Integer acc = [SELECT COUNT() FROM Account WHERE Name IN :seedNames];
     report('seed-accounts', acc == 12, acc + ' of 12 seed accounts');
-    Integer cs = Database.countQuery('SELECT COUNT() FROM Case WHERE Account.AccountNumber LIKE \'BRS-%\'');
+    Integer cs = [SELECT COUNT() FROM Case WHERE Account.Name IN :seedNames];
     report('seed-cases', cs == 24, cs + ' of 24 seed cases');
 }
 Integer prods = [SELECT COUNT() FROM PricebookEntry WHERE Product2.ProductCode LIKE 'PKG-%' AND Pricebook2.IsStandard = true AND IsActive = true];

@@ -2,7 +2,7 @@
 // Safe to run more than once: it stops if the seed accounts already exist.
 // Run after the baseline is deployed and Service Desk Power is assigned to you.
 
-if ([SELECT COUNT() FROM Account WHERE AccountNumber LIKE 'BRS-%'] > 0) {
+if ([SELECT COUNT() FROM Account WHERE Name = 'Riverbend Residence' AND BillingPostalCode = '28560'] > 0) {
     System.debug('SEED skipped - seed data already present');
     return;
 }
@@ -26,7 +26,6 @@ List<List<String>> rows = new List<List<String>>{
 List<Account> accounts = new List<Account>();
 for (List<String> r : rows) {
     accounts.add(new Account(
-        AccountNumber = 'BRS-' + String.valueOf(accounts.size() + 1).leftPad(2, '0'),
         Name = r[0], Region__c = r[1], BillingStreet = r[2], BillingCity = r[3],
         BillingState = 'North Carolina', BillingPostalCode = r[4], BillingCountry = 'United States',
         Type = 'Customer', Industry = (r[5] == 'Commercial' ? 'Other' : null),

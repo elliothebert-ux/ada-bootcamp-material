@@ -51,11 +51,11 @@ Read the `CHECK` lines (in the Apex output they come after `USER_DEBUG`).
 Use the `nf-deploy` agent. br-prod is a Developer Edition, so it deploys directly.
 
 1. Deploy `org-settings/`. This turns on Quotes and Entitlements, and lets flows deploy as active.
-2. Deploy `baseline/` with the tests in the org (`RunLocalTests`). br-prod is a production-type org, so Apex needs passing tests to deploy.
+2. Deploy `baseline/` and run its own tests (`CaseTriggerHandlerTest`). br-prod is a production-type org, so Apex needs passing tests to deploy. Running only the baseline's tests keeps other code already in the org out of the way.
 
 ```
 sf project deploy start --target-org br-prod --source-dir org-settings
-sf project deploy start --target-org br-prod --source-dir baseline --test-level RunLocalTests
+sf project deploy start --target-org br-prod --source-dir baseline --test-level RunSpecifiedTests --tests CaseTriggerHandlerTest
 ```
 
 **Check:** both deploys succeed, and the tests in `CaseTriggerHandlerTest` pass.
@@ -103,17 +103,33 @@ sf apex run --target-org <alias> --file scripts/check-org.apex
 
 Claude then gives you one table: org, then every check with PASS, FAIL or INFO. Everything should pass, apart from `agentforce` and `einstein-generative-ai` in a scratch org made with the no-AI fallback.
 
-## Step 8. Put the client's existing code in your code repo
+## Step 8. Your project folder in Google Drive
+
+Your project is named after your bootcamp Slack channel, for example `ada-01-bootcamp`. Your project documents live in a Google Drive folder with exactly that name. It holds the SOW, the change order and the client call notes, which are the project artifacts you work from.
+
+Claude needs the Google Drive connector for this step (Claude settings → Connectors → Google Drive).
+
+1. Ask the person for their bootcamp Slack channel name. Use it exactly as written, lowercase with hyphens, for example `ada-01-bootcamp`.
+2. Look in their Drive for a folder with that name that they own. If there is one, use it. If not, create it in My Drive.
+3. List every file in the source folder **Capstone Material**: https://drive.google.com/drive/folders/1FLDb2Oa-3EKodYJfZFt5RoiJ8RwHfjdR (folder id `1FLDb2Oa-3EKodYJfZFt5RoiJ8RwHfjdR`). If it has subfolders, recreate each one inside the project folder, with the same name, and copy its files into it.
+4. Copy each file into the project folder with the same title. Skip any file that's already there with the same title, so running this step again copies only what's missing.
+5. Check that the project folder has the same number of files as the source folder, and give the person the folder's link.
+
+Copies are yours to edit; the source folder stays unchanged. If you can't open the source folder, ask your facilitator for access. Don't make your own copies of anything shared with you some other way.
+
+When ADF onboarding asks for the project's documents, give it this folder's link.
+
+## Step 9. Put the client's existing code in your code repo
 
 The `baseline/` folder is BrightRoof's existing Service Cloud configuration, built by a previous contractor. In the project it lives in the client's code repository.
 
-1. Create your code repo, named `<your-name>-brightroof-salesforce`. Copy into it `baseline/`, `sfdx-project.json` and `.forceignore`, and rename `baseline` to `force-app` (update `sfdx-project.json` to match).
+1. Create your code repo, named `<your-channel-name>-salesforce` (for example `ada-01-bootcamp-salesforce`). Copy into it `baseline/`, `sfdx-project.json` and `.forceignore`, and rename `baseline` to `force-app` (update `sfdx-project.json` to match).
 2. Commit it as one commit: "BrightRoof existing configuration".
 3. Push it, and give its address to ADF onboarding as the code repo.
 
 Don't fix or change anything in it during setup. What's in it, and whether it can stay as it is, is part of the project.
 
-## Step 9. Tell ADF about the orgs
+## Step 10. Tell ADF about the orgs
 
 During ADF onboarding (`onboard-project`), confirm the org table like this:
 
@@ -136,7 +152,11 @@ br-prod is a Developer Edition, so onboarding only suggests it for production. S
 
 ### A deploy fails on CaseStatus or the Support record type
 
-The org already has cases using status values the baseline doesn't list. This happens in a Developer Edition you've used before. Use a new Developer Edition org.
+The org has cases using a status value the baseline doesn't list. The baseline lists the values new Developer Edition orgs come with (New, Working, Escalated, On Hold, Closed). An org you've used before may have others. Report the value to your facilitator rather than editing the baseline.
+
+### "The specified org br-prod is not a Dev Hub"
+
+The CLI records whether an org is a Dev Hub when you log in. If you logged in before turning on Dev Hub, log in again: `sf org login web --alias br-prod --set-default-dev-hub`.
 
 ### Scratch org limit reached
 
