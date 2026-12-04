@@ -1,0 +1,10 @@
+{
+  "packageDirectories": [
+    { "path": "baseline", "default": true },
+    { "path": "org-settings" }
+  ],
+  "name": "brightroof-bootcamp-setup",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "64.0"
+}

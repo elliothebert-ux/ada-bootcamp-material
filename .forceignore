@@ -1,0 +1,4 @@
+**/.eslintrc.json
+**/jsconfig.json
+.sfdx/
+.sf/
